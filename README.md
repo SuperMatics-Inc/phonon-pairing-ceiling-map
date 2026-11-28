@@ -1,4 +1,5 @@
 # Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model
+Research record: [Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model](https://supermatics.io/research/phonon-mediated-pairing-ceiling-map).
 
 Davis Rens  
 SuperMatics Inc.  
