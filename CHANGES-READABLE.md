@@ -4,7 +4,7 @@ Baseline: `origin/main` at `51dc748`. The main text starts with a plain-language
 
 Appendix A collects the exact Eliashberg coefficients with the cited branch hypotheses. Appendix B collects the Holstein on-site decay estimate and gives the two lattice proof sources. Appendix C collects the dimensionless crossover calculation. Appendix D contains the determinant, gap-conditioning and defect-insertion limitations and the related model results. The lattice proofs themselves remain in the cited companion records.
 
-The pinned Tectonic 0.17.0 build (`SOURCE_DATE_EPOCH=1795132800`) goes from 6 pages in `origin/main` to 9 pages. The tracked `paper/main.pdf` is 164,399 bytes, SHA-256 `cdaed0c32a32529f8576112ccc5d21b52913f34087c0180e486ab657468fcaa9`. The TeX log has no undefined references, undefined citations, overfull boxes or underfull boxes. The two tables each sit with their explanatory text.
+The pinned Tectonic 0.17.0 build (`SOURCE_DATE_EPOCH=1795132800`) goes from 6 pages in `origin/main` to 9 pages. The tracked `paper/main.pdf` is 164,416 bytes, SHA-256 `d4be7b4be69e24a49d12d7b037e8e0361b66b6824ee9b86ef579265919c8200d`. The TeX log has no undefined references, undefined citations, overfull boxes or underfull boxes. The two tables each sit with their explanatory text.
 
 The corresponding email is updated in the paper, README and citation metadata. The affiliation, DOI and original release date are unchanged. The fingerprint identifies the repository PDF, not a replacement deposit at the DOI.
 
@@ -28,10 +28,11 @@ Both vector figures and the 1330 × 695 README preview come from `paper/figures/
 
 ## Statement corrections
 
-No theorem-like statement, quoted result or equation changed relative to `origin/main`. The linear-in-frequency statement remains a conjecture. The manuscript and README disclosures are unchanged. Round two corrected these two summaries in the prior readable revision:
+No theorem-like statement, quoted result or equation changed relative to `origin/main`. The linear-in-frequency statement remains a conjecture. The manuscript and README disclosures are unchanged. The following corrections are to summaries in the readable revision:
 
 1. **Multipoint normal-kernel condition (Table 1).** Old: “Use a positive reflected solution of the matched normal equation” and “added normal cost must dominate the pairing envelope after odd folding.” New: “Use a positive reflected solution of the normal equation with the total normal kernel” and “the baseline normal kernel uses the same transfer as the attractive pairing envelope, and the total normal kernel dominates that envelope after odd folding.” The added normal cost need only be nonnegative after odd folding, so the matched case with no increment is included.
 2. **Fixed-ratio comparison (the Holstein crossover map).** Old: “At fixed $x$, the two-thirds ceiling grows with $y$ and the uniform-frequency ceiling stays constant.” New: “In units of $t$, the two-thirds ceiling grows with $y$ at fixed $x$, while the uniform-frequency ceiling stays constant.” Fixing $x=t/U$ does not fix the dimensionful ceiling $2^{27}xt$. Equation (3) and Figure 2 are unchanged.
+3. **Energy-dependent DOS normal-kernel condition (Table 1).** Old: “Shared Eliashberg conditions and $s_n\geq w_n$ in every channel.” New: “Shared Eliashberg conditions; the baseline normal kernel uses the same transfer as the attractive pairing envelope, and the total normal kernel dominates that envelope after odd folding. Require $s_n\geq w_n$ in every channel.” The cited finite-energy proof uses a matched normal equation and permits a nonnegative excess after odd folding, not a nonnegative increment over an unspecified baseline. The exact coefficients, width floor, centered width cone and causal Harnack conditions are unchanged. The README states the matched-kernel scope directly; the correction history is kept here.
 
 ## Verbatim check
 

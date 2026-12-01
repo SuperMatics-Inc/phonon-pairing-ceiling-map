@@ -12,7 +12,7 @@ cmp paper/main.pdf _readable/main.pdf
 
 On Windows, substitute `D:/dev/tools/tectonic/tectonic.exe` for `tectonic` if needed. The fixed epoch is the original release date at UTC midnight. CI uses the same epoch and Tectonic version and checks manuscript diagnostics, page count, links, author and affiliation, and the disclosure.
 
-Expected: the rebuilt `_readable/main.pdf` matches `paper/main.pdf`, 9 pages, 164,399 bytes, SHA-256 `cdaed0c32a32529f8576112ccc5d21b52913f34087c0180e486ab657468fcaa9`. To check reproducibility, extract `git -C <repo> archive HEAD` into an empty directory and run the commands above there.
+Expected: the rebuilt `_readable/main.pdf` matches `paper/main.pdf`, 9 pages, 164,416 bytes, SHA-256 `d4be7b4be69e24a49d12d7b037e8e0361b66b6824ee9b86ef579265919c8200d`. To check reproducibility, extract `git -C <repo> archive HEAD` into an empty directory and run the commands above there.
 
 ## Figure sources
 
