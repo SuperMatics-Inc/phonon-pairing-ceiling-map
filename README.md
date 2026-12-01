@@ -31,6 +31,8 @@ The preprint collects released upper bounds on phonon-mediated pairing into one 
 
 Nothing here is a many-body transition temperature, a measurement, or a claim about a material. The paper makes no prediction about realized pair order and no claim about patentability.
 
+**Erratum to the prior readable revision.** In Table 1, the multipoint theorem compares the attractive pairing envelope after odd folding with the total normal kernel, not its increment. The baseline uses the envelope's transfer, the reflected solution uses the total kernel, and any increment need only add nonnegative folded normal cost. In the crossover discussion, the ceilings are compared in units of $t$ at fixed $t/U$. The coefficients, crossover equation and figure are unchanged.
+
 ## Contents and replay
 
 - [`paper/main.pdf`](paper/main.pdf) is the manuscript PDF. [`paper/main.tex`](paper/main.tex) and [`paper/refs.bib`](paper/refs.bib) are its TeX source and bibliography.
@@ -49,7 +51,7 @@ cmp paper/main.pdf _readable/main.pdf
 sha256sum -c MANIFEST.sha256
 ```
 
-The tracked [`paper/main.pdf`](paper/main.pdf) is 9 pages and 164,249 bytes. Its SHA-256 is `5742a4cc8db87498c94a21d469791070ecb0a5b9b60d48b2a9c3b4b9b9390b4f`. The local build under `_readable/` is not tracked.
+The tracked [`paper/main.pdf`](paper/main.pdf) is 9 pages and 164,399 bytes. Its SHA-256 is `cdaed0c32a32529f8576112ccc5d21b52913f34087c0180e486ab657468fcaa9`. The local build under `_readable/` is not tracked.
 
 The GitHub Actions workflow checks the source manifest, builds the PDF with Tectonic, and checks the page count, the link targets, the authorship lines, and the disclosure text.
 

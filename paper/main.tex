@@ -62,9 +62,9 @@ In the lattice model, reducing the phonon energy makes one bound smaller. The ot
 
 \clearpage
 \section{Results at a glance}
-Table~\ref{tab:results} compares the three Eliashberg ceilings. The linear onset $\Tlin$ is the supremum of temperatures with a negative direction of the linearized pairing stability form on the specified branch, or zero if there is none. The glue-moment norm $\rho$ is the height-weighted operator norm of the retarded moment matrix. DOS means density of states. On a centered branch the real shifts vanish. Write $w_n=2n+1$ for reflected index $n\geq0$ and $s_n$ for a channel's normal width in units of the lowest free width. The width cone requires $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing.
+Table~\ref{tab:results} compares three families of Eliashberg results. The linear onset $\Tlin$ is the supremum of temperatures with a negative direction of the linearized pairing stability form on the specified branch, or zero if there is none. The glue-moment norm $\rho$ is the height-weighted operator norm of the retarded moment matrix. DOS means density of states. On a centered branch the real shifts vanish. Write $w_n=2n+1$ for reflected index $n\geq0$ and $s_n$ for a channel's normal width in units of the lowest free width. The width cone requires $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing.
 
-Shared Eliashberg conditions: finitely many positive-height channels; fixed measurable DOS profiles between zero and their heights; transfers independent of both radial energies; reciprocal nonnegative glue measures on positive energies; and $0<\rho<\infty$. Use a positive reflected solution of the matched normal equation with bounded normal rows at each tested temperature, including zero transfer. An added normal cost must be nonnegative after odd folding. The bounded pairing transfer is dominated entrywise in modulus by the attractive envelope; bounded positive semidefinite static pairing-only subtraction is allowed. The normal propagator and envelope must preserve any symmetry sector used.
+Shared Eliashberg conditions: finitely many positive-height channels; fixed measurable DOS profiles between zero and their heights; transfers independent of both radial energies; reciprocal nonnegative glue measures on positive energies; and $0<\rho<\infty$. Use a positive reflected solution of the normal equation with the total normal kernel, with bounded normal rows at each tested temperature, including zero transfer. An added normal cost must be nonnegative after odd folding. The bounded pairing transfer is dominated entrywise in modulus by the attractive envelope; bounded positive semidefinite static pairing-only subtraction is allowed. The normal propagator and envelope must preserve any symmetry sector used.
 
 \begingroup
 \captionsetup{hypcap=false}
@@ -79,7 +79,7 @@ Result & Conditions & Status and location \\
 \midrule
 Universal glue: $\sqrt{6466219/3576050}/(2\pi)$ & Shared Eliashberg conditions; integrable even DOS, no real shifts, reciprocal positive Lorentzian-mixture normal kernel with bounded folded rows dominating the folded envelope, and bounded zero-transfer pairing envelope. & proved; Appendix~\ref{app:eliashberg} \\
 \addlinespace
-Multipoint: $\sqrt{377/250}/(2\pi)$ & Shared Eliashberg conditions; added normal cost must dominate the pairing envelope after odd folding. Centered even DOS with width cone, or shifted radial propagators $[Z(z)-\xi]^{-1}$, where $\xi$ is radial energy and the effective-frequency map $Z$ in each denominator is a holomorphic upper-half-plane self-map. The proof retains twenty tail frequencies. & proved; Appendix~\ref{app:eliashberg} \\
+Multipoint: $\sqrt{377/250}/(2\pi)$ & Shared Eliashberg conditions; the baseline normal kernel uses the same transfer as the attractive pairing envelope, and the total normal kernel dominates that envelope after odd folding. Centered even DOS with width cone, or shifted radial propagators $[Z(z)-\xi]^{-1}$, where $\xi$ is radial energy and the effective-frequency map $Z$ in each denominator is a holomorphic upper-half-plane self-map. The proof retains twenty tail frequencies. & proved; Appendix~\ref{app:eliashberg} \\
 \addlinespace
 Energy-dependent DOS: $\sqrt{41/30}/(2\pi)$ centered; $\sqrt{45/32}/(2\pi)$ causal & Shared Eliashberg conditions and $s_n\geq w_n$ in every channel. Centered: even DOS with width cone. Causal: the normalized DOS Herglotz transform (with real subtraction if needed) is composed with a holomorphic upper-half-plane self-map in each channel. No evenness or width cone is assumed. For the channel DOS weights $0\leq b_n\leq1$, both $h_n=b_n$ and $h_n=1-b_n$ satisfy $h_0/w_n\leq h_n\leq w_n h_0$ for every $n\geq1$. & proved; Appendix~\ref{app:eliashberg} \\
 \bottomrule
@@ -142,7 +142,7 @@ For the on-site Holstein field, both theorems apply where their ensemble hypothe
 \clearpage
 \section{The Holstein crossover map}\label{sec:map}
 
-Set $x=t/U$ and $y=\Omega/t$. At fixed $x$, the two-thirds ceiling grows with $y$ and the uniform-frequency ceiling stays constant. The two ceilings agree at $y=y_c(x)$, with the exact crossover
+Set $x=t/U$ and $y=\Omega/t$. In units of $t$, the two-thirds ceiling grows with $y$ at fixed $x$, while the uniform-frequency ceiling stays constant. The two ceilings agree at $y=y_c(x)$, with the exact crossover
 \begin{equation}\label{eq:crossover}
  y_c(x)=\frac{2^{28}x^2}{\sqrt{1+\log\left(1+(2^{27}x)^{-1}\right)}}.
 \end{equation}
