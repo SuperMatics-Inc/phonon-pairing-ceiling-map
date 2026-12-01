@@ -7,6 +7,7 @@ authors:
     given-names: Davis
     affiliation: SuperMatics Inc.
     orcid: "https://orcid.org/0000-0001-5839-5197"
+    email: davisrens@gmail.com
 url: https://supermatics.io/research/phonon-mediated-pairing-ceiling-map
 date-released: 2026-11-20
 license: CC-BY-4.0
@@ -19,4 +20,5 @@ preferred-citation:
       given-names: Davis
       affiliation: SuperMatics Inc.
       orcid: "https://orcid.org/0000-0001-5839-5197"
+      email: davisrens@gmail.com
   doi: "10.5281/zenodo.24406996"

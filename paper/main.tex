@@ -3,11 +3,13 @@
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs}
 \usepackage{microtype}
+\usepackage{xcolor}
 \usepackage{hyperref}
-\usepackage{tikz}
-\usepackage{pgfplots}
-\usepgfplotslibrary{fillbetween}
-\pgfplotsset{compat=1.18}
+\usepackage{graphicx}
+\usepackage{array,caption,tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 
 \newcommand{\kb}{k_{\mathrm B}}
@@ -19,7 +21,11 @@
 \newcommand*{\CAPSTONEREPO}{https://github.com/SuperMatics-Inc/phonon-pairing-ceiling-map}
 
 \title{Rigorous ceilings on phonon-mediated pairing:\\ a map from Eliashberg theory to the Holstein model}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{\parbox{.98\linewidth}{\centering\scriptsize
 20 November 2026\qquad Article DOI: \href{https://doi.org/10.5281/zenodo.24406996}{\CAPSTONEDOI}\\
 Source repository: \expandafter\url\expandafter{\CAPSTONEREPO}
@@ -29,18 +35,122 @@ Source repository: \expandafter\url\expandafter{\CAPSTONEREPO}
 \maketitle
 
 \begin{abstract}
-A familiar phenomenological shorthand places a conventional phonon pairing temperature at a scale of roughly one tenth of a characteristic phonon energy. A theorem matching that scale for an exact lattice Hamiltonian at all couplings is not presently available. This paper organizes released upper bounds into two distinct layers. In linearized Eliashberg theory, successive moment estimates reduce the coefficient multiplying the square root of the glue moment. For the square-lattice Holstein model, exponential clustering gives an implicit two-thirds-power frequency bound, while a separate strong-coupling theorem gives a frequency-uniform ceiling proportional to $t^2/U$. Their minimum yields a regime map and leaves a low-frequency strip in which the two-thirds-power estimate is the stronger result. Determinant-zero witnesses obstruct a specified family of per-history arguments, not every route to a linear ceiling. The final section states the remaining linear-in-frequency conjecture without asserting it.
+Two different theories put upper limits on phonon-mediated pairing. Linearized Eliashberg theory bounds pairing onset on a specified normal branch by the strength of the retarded interaction. In the square-lattice Holstein model, one theorem bounds the temperature for algebraic pair correlations by a two-thirds power of the phonon energy, with a logarithmic factor. A second theorem gives an on-site bound that does not depend on phonon energy. The smaller bound changes across the parameter plane; neither proves a linear ceiling in the low-frequency limit. The map compares mathematical bounds, not physical phases.
 \end{abstract}
 
-\section{Introduction}
+\section{Overview}
 
+How hot can a system be and still support phonon-mediated pairing? An upper bound rules out pairing above a threshold, even when finding the onset itself is impractical. A useful bound must say both what can no longer occur and which model it applies to.
+
+There are two mathematical questions to keep separate. Linearized Eliashberg theory studies instability of a specified normal branch to an infinitesimal pairing perturbation. The lattice results below instead control correlations of electronic operators in the full electron-phonon Gibbs state. A bound on the Eliashberg onset does not bound those lattice correlations without a model-specific argument.
+
+\clearpage
+Write $\tau=\kb T$. In the Holstein model, $t>0$ is the bare nearest-neighbour hopping, $U=F^2/K>0$ is the oscillator relaxation energy, and $\Omega=\hbar\sqrt{K/m}>0$ is the phonon energy. The pair temperature $T_{\mathrm{pair}}$ refers to the supremum of temperatures at which a fixed finite-support electronic charge-two field can have algebraic equal-time correlations in the thermodynamic limit, using the convention in the clustering theorem. It is not identified with an Eliashberg onset temperature. Unless specified otherwise, statements for Holstein are for the spinful square-lattice model without a direct electron interaction.
+Here $\kb$ is Boltzmann's constant, $F$ is the electron-phonon coupling force, $K$ the spring constant, $m$ the oscillator mass and $\hbar$ the reduced Planck constant. In the bond Su-Schrieffer-Heeger (SSH) model, the oscillator modulates hopping on a bond rather than coupling to on-site density.
+
+In the lattice model, reducing the phonon energy makes one bound smaller. The other bound improves as hopping becomes weaker relative to the relaxation energy, but it does not improve as phonons slow down. Figure~\ref{fig:argument} separates the two kinds of conclusions before we compare the lattice bounds.
+
+\begingroup\centering
+\captionsetup{hypcap=false}
+\includegraphics[width=0.94\linewidth]{figures/pairing-argument.pdf}
+\captionof{figure}{Two distinct pairing diagnostics. On the left, the relevant input is the strength of the retarded pairing interaction on a specified normal branch. On the right, the result controls the spatial decay of local electronic correlations in the full lattice Gibbs state. Source: the comparison in \texttt{paper/main.tex}; drawing in \texttt{paper/figures/build\_figures.py}. No numerical data are plotted.}
+\label{fig:argument}
+\par\endgroup
+
+\paragraph{Organisation.} The results table is followed by the two kinds of ceilings, the Holstein crossover map and the linear-frequency conjecture. Appendices~\ref{app:eliashberg}, \ref{app:decay}, \ref{app:crossover} and~\ref{app:limits} give the exact Eliashberg coefficients, the on-site decay estimate, the crossover calculation and the method-specific limits, respectively.
+
+\clearpage
+\section{Results at a glance}
+Table~\ref{tab:results} compares the released bounds and the open claim. In the Eliashberg rows, $\Tlin$ is the linear onset temperature and $\rho$ is the height-weighted operator norm of the retarded moment matrix. DOS means density of states. On a centered branch the real shifts vanish. In the width cone, $s_n/w_n$ is nonincreasing and $w_ns_n$ nondecreasing, with normal width $s_n$ in units of the lowest free width and $w_n=2n+1$ for reflected index $n\geq0$. The lattice rows use $\beta=1/\tau$.
+
+Shared Eliashberg conditions: finitely many positive-height channels; fixed measurable DOS profiles bounded by their heights; transfers independent of both radial energies; reciprocal nonnegative glue measures on positive energies; and $0<\rho<\infty$. The branch solves the positive reflected matched normal equation with bounded normal rows at each tested temperature, including zero transfer. Normal cost dominates after odd folding. The bounded pairing transfer is dominated entrywise in modulus by the attractive envelope; bounded positive semidefinite static pairing-only subtraction is allowed. The normal propagator and envelope must preserve any symmetry sector used.
+
+\begingroup
+\captionsetup{hypcap=false}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.07}
+\captionof{table}{Conditions and status of the ceilings and the conjecture. Each Eliashberg coefficient multiplies $\sqrt{\rho}$ in a strict bound on $\kb\Tlin$.}
+\label{tab:results}
+\begin{tabularx}{\linewidth}{@{}P{0.24\linewidth}YP{0.15\linewidth}@{}}
+\toprule
+Result & Conditions & Status and location \\
+\midrule
+Universal glue: $\sqrt{6466219/3576050}/(2\pi)$ & Shared Eliashberg conditions; integrable even DOS, no real shifts, reciprocal positive Lorentzian-mixture normal kernel with bounded folded rows dominating the folded envelope, and bounded zero-transfer pairing envelope. & proved; Appendix~\ref{app:eliashberg} \\
+\addlinespace
+Multipoint: $\sqrt{377/250}/(2\pi)$ & Shared Eliashberg conditions; centered even DOS with width cone, or shifted branch with a holomorphic upper-half-plane self-map for each channel's radial propagator. Twenty tail frequencies are retained in the proof. & proved; Appendix~\ref{app:eliashberg} \\
+\addlinespace
+Energy-dependent DOS: $\sqrt{41/30}/(2\pi)$ centered; $\sqrt{45/32}/(2\pi)$ causal & Shared Eliashberg conditions; centered even DOS with width cone, or channel-wise two-sided Harnack bounds at all reflected frequencies on the DOS weights and their complements, without evenness or a width cone. & proved; Appendix~\ref{app:eliashberg} \\
+\addlinespace
+Two-thirds threshold; Eq.~\eqref{eq:two-thirds} & Spinful nearest-neighbour Holstein or bond SSH on square tori; independent harmonic phonons, no direct electron interaction or magnetic field, and positive $t,U,\Omega$. Fixed finite-support electronic fields of opposite nonzero even charge. Uniform in grand-canonical volume and real chemical potential; also periodic canonical thermodynamic limits at total density in $(0,2)$. No bare Fermi surface assumption. & proved; Section~\ref{sec:lattice} \\
+\addlinespace
+Uniform-frequency on-site bound; Eq.~\eqref{eq:strong-coupling} & Spinful nearest-neighbour Holstein on periodic square tori of side at least four, with one harmonic oscillator per site, no direct electron interaction, $t\geq0$ and $U>0$. Distinct sites; $\beta t^2/U\leq 2^{-27}$, every $\Omega>0$, real common chemical potential, no separate $t/U$ cutoff. Also translation-invariant periodic canonical limits at total density in $(0,2)$ or equal spin densities in $(0,1)$, not finite-volume canonical bounds. & proved; Section~\ref{sec:lattice} and Appendix~\ref{app:decay} \\
+\addlinespace
+Ceiling linear in phonon energy & Spinful square-lattice Holstein at fixed positive $t,U$ and fixed regular density $n\in(0,2)$, for all sufficiently small positive $\Omega$. & open; Section~\ref{sec:linear} \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\clearpage
+\section{Linearized Eliashberg onset}\label{sec:eliashberg}
+
+The strict Eliashberg ceilings in Table~\ref{tab:results} have the form $\kb\Tlin<C\sqrt{\rho}$. Better control of the frequency terms yields smaller coefficients on the stated classes. A smaller coefficient is not a claim of optimality, and the table does not identify the glue-moment norm with a lattice phonon energy. Appendix~\ref{app:eliashberg} gives the exact constants and their sources.
 The compact rule of thumb $\kb T_c\lesssim0.1\bar\Omega$, with $\bar\Omega$ a characteristic phonon energy, is useful as phenomenological orientation. Its numerical meaning depends on the choice of frequency average, the Coulomb contribution, and the regime of the coupling. Strong-coupling formulas clarify this dependence but do not themselves furnish an exact-Hamiltonian theorem for local pair correlations; see, for example, the Eliashberg-based analyses of McMillan and Allen and Dynes~\cite{mcmillan,allendynes}. We use the shorthand as motivation, not as a universal inequality.
 
-There are two mathematical questions to keep separate. Linearized Eliashberg theory studies instability of a specified normal branch to an infinitesimal pairing perturbation. The lattice results below instead control correlations of electronic operators in the full electron-phonon Gibbs state. A ceiling on the former is not, without a model-specific argument, a ceiling on the latter. The purpose here is to put the released results side by side and make their domains of control visible.
 
-Write $\tau=\kb T$. In the Holstein model, $t>0$ is the bare nearest-neighbour hopping, $U=F^2/K>0$ is the oscillator relaxation energy, and $\Omega=\hbar\sqrt{K/m}>0$ is the phonon energy. The pair temperature $T_{\mathrm{pair}}$ refers to the supremum of temperatures at which a fixed finite-support electronic charge-two field can have algebraic equal-time correlations in the thermodynamic limit, using the convention in the clustering theorem. It is not identified with an Eliashberg onset temperature. Unless specified otherwise, statements for Holstein are for the spinful square-lattice model without a direct electron interaction.
 
-\section{The Eliashberg layer}
+\section{Lattice pair correlations}\label{sec:lattice}
+
+For the spinful square-lattice Holstein and bond Su-Schrieffer-Heeger (SSH) models with independent harmonic phonons and no direct electron interaction, the released two-thirds clustering theorem gives exponential clustering above the threshold
+\begin{equation}\label{eq:two-thirds}
+ \tau^3\geq 2^{25}U\Omega^2\left[1+\log\left(1+\frac{E}{\tau}\right)\right],
+ \qquad E=\begin{cases}t,&\text{Holstein},\\t+U,&\text{bond SSH}.
+ \end{cases}
+\end{equation}
+Consequently $\kb\Tpair\leq\taui$, where $\taui$ is the unique positive solution of equality in~\eqref{eq:two-thirds}. At fixed $t,U>0$ and small $\Omega$, this threshold has scale $\Omega^{2/3}[\log(E/\Omega)]^{1/3}$, with a parameter-dependent prefactor. The theorem applies to specified fixed-support electronic fields and gives uniform clustering in the stated grand-canonical and thermodynamic canonical settings~\cite{linear4}.
+
+The second ceiling applies to the on-site Holstein pair field $\Delta_x=c_{x\downarrow}c_{x\uparrow}$, where $c_{x\sigma}$ annihilates an electron at site $x$ with spin $\sigma$. It holds for every positive phonon frequency. Appendix~\ref{app:decay} gives the underlying decay estimate.
+In particular, for pair order defined by this field,
+\begin{equation}\label{eq:strong-coupling}
+ \kb\Tpair^{\mathrm{on\text{-}site}}\leq 2^{27}\frac{t^2}{U}.
+\end{equation}
+No restriction on the ratio $t/U$ is added beyond the temperature condition in Appendix~\ref{app:decay}. This is a Holstein result; it is not an SSH estimate~\cite{stage6}.
+
+\paragraph{Proof sketch.} The two-thirds theorem uses a bounded time-dependent oscillator reference and restores the omitted histories with their exact probabilities. Their small weights control a connected expansion for electronic correlations~\cite{linear4}. The uniform-frequency theorem instead separates the atomic attraction while retaining the full oscillator trace. A single-bond hopping estimate controls connected supports that span the two pair insertions~\cite{stage6}. These are separate proofs; Appendix~\ref{app:decay} points to both released derivations.
+
+For the on-site Holstein field, both theorems apply where their ensemble hypotheses overlap, so the smaller of their ceilings controls the pair temperature. For general fixed-support charge-two fields, use Eq.~\eqref{eq:two-thirds} alone.
+
+
+\clearpage
+\section{The Holstein crossover map}\label{sec:map}
+
+Set $x=t/U$ and $y=\Omega/t$. At fixed $x$, the two-thirds ceiling grows with $y$ and the uniform-frequency ceiling stays constant. The two ceilings agree at $y=y_c(x)$, with the exact crossover
+\begin{equation}\label{eq:crossover}
+ y_c(x)=\frac{2^{28}x^2}{\sqrt{1+\log\left(1+(2^{27}x)^{-1}\right)}}.
+\end{equation}
+For $y\leq y_c(x)$ the two-thirds threshold is the smaller one; for $y\geq y_c(x)$ the uniform-frequency strong-coupling threshold is the smaller one. Write $\tau_{2/3}=\tau_*$ for the Holstein root in Eq.~\eqref{eq:two-thirds} and $\tau_{\mathrm{sc}}=2^{27}t^2/U$ for the on-site ceiling in Eq.~\eqref{eq:strong-coupling}. Figure~\ref{fig:map} shows which of these ceilings is tighter on a finite logarithmic window. Appendix~\ref{app:crossover} derives the comparison.
+
+\begingroup\centering
+\captionsetup{hypcap=false}
+\includegraphics[width=0.90\linewidth]{figures/holstein-crossover.pdf}
+\captionof{figure}{The black curve is Eq.~\eqref{eq:crossover} for $10^{-5}\leq t/U\leq10^{-3}$ and $10^{-4}\leq\Omega/t\leq 10^3$, with the Holstein choice $E=t$. Below the curve $\tau_{2/3}\leq\tau_{\mathrm{sc}}$; above it $\tau_{\mathrm{sc}}\leq\tau_{2/3}$. The regions compare on-site upper bounds, not physical phases or measurements. Source: Eq.~\eqref{eq:crossover} in \texttt{paper/main.tex}; evaluated by \texttt{paper/figures/build\_figures.py}.}
+\label{fig:map}
+\par\endgroup
+
+\section{The linear step}\label{sec:linear}
+At fixed $t,U>0$, the phonon energy eventually falls below the crossover as $\Omega\downarrow0$. There the two-thirds clustering scale in Eq.~\eqref{eq:two-thirds} gives the better ceiling. Its $\Omega^{2/3}$ behavior is stronger than the static square-root estimate~\cite{slowphonon}, but it is not linear in $\Omega$.
+
+Appendix~\ref{app:limits} explains why the available determinant, spectral-gap and defect-insertion estimates do not settle the conjecture.
+
+\noindent\textit{Conjecture.} For the spinful square-lattice Holstein model at fixed $t,U>0$ and fixed regular density $n\in(0,2)$, there is a finite constant $C(t,U,n)$ such that $\kb\Tpair\leq C(t,U,n)\Omega$ for all sufficiently small $\Omega>0$.
+
+\section*{Disclosure}
+
+AI agents generated the proofs, code and drafts under D. Rens' direction, and separate AI agents did the independent reviews. This preprint has not been peer reviewed.
+
+\clearpage
+\appendix
+\section{Exact Eliashberg ceilings}\label{app:eliashberg}
 
 The relevant control parameter is a norm $\rho$ of the retarded glue moment, not a phonon-only average. The released centered-branch theorem gives
 \[
@@ -64,30 +174,8 @@ For channel- and energy-dependent densities of states, the two-stage refinement~
 \]
 These inequalities concern linearized pairing stability on the stated branches. The constants form a rigorous progression within their respective hypotheses, rather than a conversion from $\rho$ to the $\Omega$ of a particular lattice Hamiltonian.
 
-\begin{table}[ht]
-\centering
-\caption{Released Eliashberg ceilings. Each citation identifies the corresponding Zenodo record.}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Result & Coefficient of $\sqrt{\rho}$ & Zenodo record\\
-\midrule
-Universal glue, centered class & $\sqrt{6466219/3576050}/(2\pi)$ & \cite{univglue}\\
-Multipoint multichannel bound & $\sqrt{377/250}/(2\pi)$ & \cite{optimum}\\
-Energy-dependent DOS, centered class & $\sqrt{41/30}/(2\pi)$ & \cite{finiteenergy}\\
-Energy-dependent DOS, causal class & $\sqrt{45/32}/(2\pi)$ & \cite{finiteenergy}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{The model layer: Holstein and bond SSH}
-
-For the spinful square-lattice Holstein and bond Su--Schrieffer--Heeger (SSH) models with independent harmonic phonons and no direct electron interaction, the released two-thirds clustering theorem gives exponential clustering above the threshold
-\begin{equation}\label{eq:two-thirds}
- \tau^3\geq 2^{25}U\Omega^2\left[1+\log\left(1+\frac{E}{\tau}\right)\right],
- \qquad E=\begin{cases}t,&\text{Holstein},\\t+U,&\text{bond SSH}.
- \end{cases}
-\end{equation}
-Consequently $\kb\Tpair\leq\taui$, where $\taui$ is the unique positive solution of equality in~\eqref{eq:two-thirds}. At fixed $t,U>0$ and small $\Omega$, this threshold has scale $\Omega^{2/3}[\log(E/\Omega)]^{1/3}$, with a parameter-dependent prefactor. The theorem applies to specified fixed-support electronic fields and gives uniform clustering in the stated grand-canonical and thermodynamic canonical settings~\cite{linear4}.
+\section{Lattice decay estimate and proof sources}\label{app:decay}
+Write $d(x,y)$ for the square-lattice graph distance. The uniform-frequency estimate of Ref.~\cite{stage6} reads as follows.
 
 A different theorem applies to the on-site Holstein pair field
 \[
@@ -102,76 +190,25 @@ then for distinct $x,y$,
  \bigl|\langle\Delta_x^\dagger\Delta_y\rangle\bigr|
  \leq \frac{240}{59}\left(\frac{5}{64}\right)^{d(x,y)}.
 \]
-In particular, for pair order defined by this field,
-\begin{equation}\label{eq:strong-coupling}
- \kb\Tpair^{\mathrm{on\text{-}site}}\leq 2^{27}\frac{t^2}{U}.
-\end{equation}
-No restriction on the ratio $t/U$ is added beyond the displayed temperature condition. This is a Holstein result; it is not an SSH estimate~\cite{stage6}.
 
-The two theorems answer complementary questions. The two-thirds threshold improves as $\Omega$ decreases, but only with exponent $2/3$ up to a logarithm. The uniform-frequency strong-coupling threshold does not depend on $\Omega$ and can be restrictive in a strong-coupling, low-temperature regime. Taking the smaller available bound gives a rigorous envelope without identifying either estimate with the actual transition temperature. The combined envelope in Section 4 and Fig.~\ref{fig:map} applies to the on-site field $\Delta_x=c_{x\downarrow}c_{x\uparrow}$; Eq.~\eqref{eq:two-thirds} alone covers general fixed-support charge-two fields.
+The two-thirds proof is in Ref.~\cite{linear4}, including the thermodynamic canonical transfer and the asymptotic threshold. The on-site Holstein proof and its separate canonical transfer are in Ref.~\cite{stage6}; that transfer applies to the translation-invariant and interior limits listed in Table~\ref{tab:results}.
 
-\section{A theorem map in the \texorpdfstring{$(t/U,\Omega/t)$}{(t/U, Omega/t)} plane}
+\section{Crossover calculation}\label{app:crossover}
 
 Set $x=t/U$, $y=\Omega/t$, and $z=\tau/t$. For the on-site pair field in the Holstein model, the two-thirds boundary is the positive solution $z_{2/3}(x,y)$ of
 \begin{equation}\label{eq:z-two-thirds}
  z_{2/3}^3=2^{25}x^{-1}y^2\left[1+\log\left(1+\frac{1}{z_{2/3}}\right)\right],
 \end{equation}
 whereas the uniform-frequency strong-coupling theorem gives $z_{\mathrm{sc}}(x)=2^{27}x$. Equating these exact expressions gives the crossover curve
-\begin{equation}\label{eq:crossover}
- y_c(x)=\frac{2^{28}x^2}{\sqrt{1+\log\left(1+(2^{27}x)^{-1}\right)}}.
-\end{equation}
-For $y\leq y_c(x)$ the two-thirds threshold is the smaller one; for $y\geq y_c(x)$ the uniform-frequency strong-coupling threshold is the smaller one. Figure~\ref{fig:map} displays that comparison on a finite logarithmic window. The colors encode which of these two ceilings is tighter, not physical phases or order parameters.
+in Eq.~\eqref{eq:crossover}. The left side of Eq.~\eqref{eq:z-two-thirds} is strictly increasing in positive $z_{2/3}$, and its right side decreases with $z_{2/3}$ at fixed $x,y>0$. Increasing $y$ raises the right side, so the root increases and the order of the ceilings changes only at the crossover.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
- width=0.86\textwidth,
- height=0.52\textwidth,
- xmode=log, ymode=log,
- xmin=1e-5, xmax=1e-3,
- ymin=1e-4, ymax=1e3,
- xlabel={$x=t/U$}, ylabel={$y=\Omega/t$},
- xtick={1e-5,1e-4,1e-3},
- ytick={1e-4,1e-2,1,1e2},
- grid=major,
- tick label style={font=\small},
- label style={font=\small},
- clip=true
-]
-\addplot[draw=none,name path=boundary,domain=0:2,samples=201]
-({10^(-5+x)}, {2^28*(10^(-5+x))^2/sqrt(1+ln(1+1/(2^27*(10^(-5+x))))) });
-\addplot[draw=none,name path=bottom] coordinates {(1e-5,1e-4) (1e-3,1e-4)};
-\addplot[draw=none,name path=top] coordinates {(1e-5,1e3) (1e-3,1e3)};
-\addplot[blue!18] fill between[of=boundary and bottom];
-\addplot[orange!20] fill between[of=boundary and top];
-\addplot[black,very thick,domain=0:2,samples=201]
-({10^(-5+x)}, {2^28*(10^(-5+x))^2/sqrt(1+ln(1+1/(2^27*(10^(-5+x))))) });
-\node[fill=white,fill opacity=0.9,text opacity=1,align=center,font=\small] at (axis cs:2.2e-5,2e-3) {Two-thirds bound\\$\tau_{2/3}$ is tighter};
-\node[fill=white,fill opacity=0.9,text opacity=1,align=center,font=\small] at (axis cs:3e-4,1.5e2) {Strong-coupling bound\\$\tau_{\mathrm{sc}}$ is tighter};
-\end{axis}
-\end{tikzpicture}
-\caption{Comparison of the Holstein on-site pair bounds on $10^{-5}\leq t/U\leq10^{-3}$ and $10^{-4}\leq\Omega/t\leq10^3$. The black curve is the exact crossover~\eqref{eq:crossover}; below it $\tau_{2/3}\leq\tau_{\mathrm{sc}}$, and above it $\tau_{\mathrm{sc}}\leq\tau_{2/3}$. Here $\tau_{2/3}=t z_{2/3}$ is determined implicitly by~\eqref{eq:z-two-thirds} and $\tau_{\mathrm{sc}}=2^{27}t^2/U$. The figure is a theorem map, not a physical phase diagram.}
-\label{fig:map}
-\end{figure}
-
-\section{The remaining low-frequency strip}
-
-Fix $t,U>0$, so that $x$ is fixed. As $\Omega\downarrow0$, $y$ eventually lies below $y_c(x)$. In that strip the uniform-frequency strong-coupling estimate~\eqref{eq:strong-coupling} no longer supplies the smaller ceiling; the available square-lattice estimate is the two-thirds clustering scale in~\eqref{eq:two-thirds}. Its $\Omega^{2/3}$ behavior is stronger than the static square-root estimate~\cite{slowphonon}, but it is not linear in $\Omega$. The gap is a limitation of the proved bounds, not evidence for a physical transition at either threshold.
+\section{Limits of current approaches}\label{app:limits}
 
 A separate analysis gives positive imaginary-time estimates and method-specific barriers beyond the two-thirds scale, without resolving the model-level linear target~\cite{linear5}. The two-thirds clustering proof conditions on a static oscillator background while retaining bounded time-dependent histories in the electronic reference. A companion determinant analysis exhibits a six-piece zero-mean history on a four-site $K_{1,3}$ star that drives the single-spin determinant through zero with dimensionless field norm below five at tested values of $\beta t$; the normalized one-spin Green function is singular there. For~\mbox{$\beta t\geq40$}, uniform invertibility within this family requires a sup-norm cutoff $\kappa<5$, while its free-law Peierls-weight estimate requires $\tau^3\gtrsim U\Omega^2/(12\kappa^2)$, retaining the two-thirds scale. This restriction applies to the specified cutoff family and does not exclude other per-history estimates or a linear model-level bound~\cite{barriers}.
 
 A complementary gap-conditioned theorem assumes $t\leq g/64$ and $2^{10}\sqrt{U/g}\,\Omega\leq\tau\leq g$. Under conditioning that all static fields are $g$-gapped, it gives exponential clustering for fixed-support monomials of opposite nonzero even charge. The companion analysis leaves open the Gibbs weight of near-Fermi-level static fields and the corresponding uniform buffer estimate~\cite{barriers}. A third restricted route bounds annealed defect-insertion traces by $\exp(-\lambda|B|/48)$ under $g\leq U/4$, $t\leq g/64$ and $\lambda=\beta U\geq64$, but its insertion estimate supplies no polymer activity or clustering, and its admissible temperature window yields no pair-temperature consequence~\cite{limits}. None of these routes presently supplies a uniform linear ceiling for the full Holstein Gibbs state. These are limits of specified proof strategies, not a no-go theorem for the model.
 
-Other released Zenodo records treat bounded-energy Eliashberg densities, eta pairing, a gamma-model replay certificate, continuum and dot Yukawa-SYK saddles, slow phonons, and cylinder bond-phonon pairing~\cite{finiteband,etapair,gamma,yukawacont,slowphonon,linear3,yukawadot}; these distinct settings do not supply a square-lattice Holstein ceiling in the low-frequency strip. A companion preprint treats the strong-coupling Hubbard--Holstein model with on-site repulsion~\cite{hubhol}, and a multi-mode version gives the same correlation constants and the same pair-temperature ceiling with $u=\sum_r F_r^2/K_r$ and $U_{\mathrm{eff}}=u-U_c$ in place of $U$~\cite{exthol}.
-
-\section{The linear step}
-
-\noindent\textit{Conjecture.} For the spinful square-lattice Holstein model at fixed $t,U>0$ and fixed regular density $n\in(0,2)$, there is a finite constant $C(t,U,n)$ such that $\kb\Tpair\leq C(t,U,n)\Omega$ for all sufficiently small $\Omega>0$.
-
-\section*{Disclosure}
-
-AI agents generated the proofs, code and drafts under D. Rens' direction, and separate AI agents did the independent reviews. This preprint has not been peer reviewed.
+Other released Zenodo records treat bounded-energy Eliashberg densities, eta pairing, a gamma-model replay certificate, continuum and dot Yukawa-SYK saddles, slow phonons, and cylinder bond-phonon pairing~\cite{finiteband,etapair,gamma,yukawacont,slowphonon,linear3,yukawadot}; these distinct settings do not supply a square-lattice Holstein ceiling in the low-frequency strip. A companion preprint treats the strong-coupling Hubbard-Holstein model with on-site repulsion~\cite{hubhol}, and a multi-mode version gives the same correlation constants and the same pair-temperature ceiling with $u=\sum_r F_r^2/K_r$ and $U_{\mathrm{eff}}=u-U_c$ in place of $U$~\cite{exthol}.
 
 {\footnotesize
 \urlstyle{same}

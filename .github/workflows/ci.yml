@@ -6,6 +6,8 @@ jobs:
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SOURCE_DATE_EPOCH: '1795132800'
     steps:
       - uses: actions/checkout@v4
       - name: Source manifest
@@ -23,15 +25,16 @@ jobs:
         working-directory: paper
         run: |
           set -euo pipefail -x
-          tectonic --keep-logs main.tex
+          tectonic -X compile main.tex --keep-logs
           if grep -nE 'Overfull|Underfull|Undefined|Warning|Citation.*undefined|There were' main.log; then exit 1; fi
           test -s main.pdf
           pdfinfo main.pdf > pdfinfo.txt
-          grep -Eq '^Pages:[[:space:]]+6$' pdfinfo.txt
+          grep -Eq '^Pages:[[:space:]]+8$' pdfinfo.txt
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://github.com/SuperMatics-Inc/phonon-pairing-ceiling-map' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24406996' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24384461' urls.txt
+          grep -qF 'mailto:davisrens@gmail.com' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24384373' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24385569' urls.txt
           pdftotext -layout main.pdf paper-text.txt
@@ -54,6 +57,8 @@ jobs:
             paper/main.log
             paper/main.tex
             paper/refs.bib
+            paper/figures/holstein-crossover.pdf
+            paper/figures/pairing-argument.pdf
             paper/urls.txt
             paper/pdfinfo.txt
             paper/paper-text.txt
