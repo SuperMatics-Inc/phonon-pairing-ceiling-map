@@ -29,7 +29,7 @@ jobs:
           if grep -nE 'Overfull|Underfull|Undefined|Warning|Citation.*undefined|There were' main.log; then exit 1; fi
           test -s main.pdf
           pdfinfo main.pdf > pdfinfo.txt
-          grep -Eq '^Pages:[[:space:]]+8$' pdfinfo.txt
+          grep -Eq '^Pages:[[:space:]]+9$' pdfinfo.txt
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://github.com/SuperMatics-Inc/phonon-pairing-ceiling-map' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24406996' urls.txt
@@ -37,14 +37,19 @@ jobs:
           grep -qF 'mailto:davisrens@gmail.com' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24384373' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24385569' urls.txt
-          pdftotext -layout main.pdf paper-text.txt
-          if grep -niE '---|awaits review|patentability|confirmed material|synthesi[sz]ed|\bpriority\b|world[- ]first' paper-text.txt; then exit 1; fi
+          pdftotext -enc UTF-8 -layout main.pdf paper-text.txt
+          if grep -niE -e '---|–|—|awaits review|patentability|confirmed material|synthesi[sz]ed|\bpriority\b|world[- ]first' paper-text.txt; then
+            exit 1
+          else
+            grep_status=$?
+            if [ "$grep_status" -ne 1 ]; then exit "$grep_status"; fi
+          fi
           if grep -nE '\b(PROVED|CERTIFIED|NUMERICAL|INFERENCE|OPEN)\b' paper-text.txt; then exit 1; fi
           if grep -nE 'LINEAR[0-9]+(-[0-9]+)?|STAGE[0-9A-Z_-]*|HUBHOL|EXTHOL|R7|OPTIMUM|SSHBOUND|SHARPFLAT|UNIV-GLUE|CAPSTONE' paper-text.txt; then exit 1; fi
           grep -qF 'Davis Rens' paper-text.txt
           grep -qF 'SuperMatics Inc.' paper-text.txt
           grep -qF 'ORCID 0000-0001-5839-5197' paper-text.txt
-          paper_flat="$(tr '\n' ' ' < paper-text.txt)"
+          paper_flat="$(tr -s '[:space:]' ' ' < paper-text.txt)"
           printf '%s\n' "$paper_flat" | grep -qF 'AI agents generated the proofs, code and drafts under D. Rens'
           printf '%s\n' "$paper_flat" | grep -qF 'separate AI agents did the independent reviews.'
           grep -qF 'This preprint has not been peer reviewed.' main.tex

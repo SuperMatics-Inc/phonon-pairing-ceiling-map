@@ -1,12 +1,21 @@
 # Readable revision
 
-Baseline: `origin/main` at `51dc748`. The main text starts with a plain-language overview and a conditions-and-status table. It keeps the pairing ceilings, a sketch of how the lattice proofs differ, the crossover and the open conjecture. It distinguishes a stability bound on an Eliashberg normal branch from a correlation bound for a full lattice Gibbs state.
+Baseline: `origin/main` at `51dc748`. The main text starts with a plain-language overview and separate conditions-and-status tables for the two pairing diagnostics. It keeps the pairing ceilings, a sketch of how the lattice proofs differ, the crossover and the open conjecture. It distinguishes a stability bound on an Eliashberg normal branch from a correlation bound for a full lattice Gibbs state.
 
 Appendix A collects the exact Eliashberg coefficients with the cited branch hypotheses. Appendix B collects the Holstein on-site decay estimate and gives the two lattice proof sources. Appendix C collects the dimensionless crossover calculation. Appendix D contains the determinant, gap-conditioning and defect-insertion limitations and the related model results. The lattice proofs themselves remain in the cited companion records.
 
-The pinned Tectonic 0.17.0 build (`SOURCE_DATE_EPOCH=1795132800`) goes from 6 pages in `origin/main` to 8 pages. The untracked `_readable/main.pdf` is 160,698 bytes, SHA-256 `63ea382fc93be5df48ba6abe40c428f44e97f392eaa06200eee375f2b82c1741`. The TeX log has no undefined references, undefined citations, overfull boxes or underfull boxes. All eight pages were rendered at 2x for layout review.
+The pinned Tectonic 0.17.0 build (`SOURCE_DATE_EPOCH=1795132800`) goes from 6 pages in `origin/main` to 9 pages. The tracked `paper/main.pdf` is 164,249 bytes, SHA-256 `5742a4cc8db87498c94a21d469791070ecb0a5b9b60d48b2a9c3b4b9b9390b4f`. The TeX log has no undefined references, undefined citations, overfull boxes or underfull boxes. The two tables each sit with their explanatory text.
 
-The corresponding email is updated in the paper, README and citation metadata. The affiliation, DOI and original release date are unchanged. The local PDF fingerprint belongs in the build documentation, not in the citation for the original deposit.
+The corresponding email is updated in the paper, README and citation metadata. The affiliation, DOI and original release date are unchanged. The fingerprint identifies the repository PDF, not a replacement deposit at the DOI.
+
+## Review fixes
+
+1. Kept the manuscript sources in `paper/` and tracked the PDF at `paper/main.pdf`. `_readable/` remains scratch. `ADMITTED.sha256` and `source-delta.diff` retain their original release meaning.
+2. Restored the linear-onset definition, the shifted propagator's effective-frequency self-map, the causal DOS composition and the Harnack factors and width floor. The lattice rows now require positive temperature and identify the separately fixed canonical spin sectors.
+3. Used exact radicals in the README to avoid rounding a strict upper bound down.
+4. Put the thermal and oscillator notation, ceiling coefficient, static gap, defect set and multi-mode parameters before their formulas.
+5. Fixed the CI prose guard to recognize rendered dashes and fail on grep errors instead of treating them as no matches. The disclosure check normalizes whitespace so PDF line wrapping does not change the required text.
+6. Moved source-delta provenance out of the README and distinguished the quoted bounds from the crossover calculated from them.
 
 ## Figures
 
@@ -19,7 +28,7 @@ Both vector figures and the 1330 × 695 README preview come from `paper/figures/
 
 ## Statement corrections
 
-None. The linear-in-frequency statement remains a conjecture; the rest of the paper quotes existing bounds. The results table makes the companion hypotheses explicit without changing a coefficient or extending a ceiling to a different model. The manuscript and README disclosures are unchanged.
+None. The linear-in-frequency statement remains a conjecture, and the quoted bounds and crossover equations are unchanged. The results tables make the companion hypotheses explicit without changing a coefficient or extending a ceiling to a different model. The manuscript and README disclosures are unchanged.
 
 ## Verbatim check
 
